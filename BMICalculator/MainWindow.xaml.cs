@@ -16,8 +16,9 @@ namespace BMICalculator;
 /// </summary>
 public partial class MainWindow : Window
 {
-    private double height;
-    private double weight;
+    private double _height;
+    private double _weight;
+    private double _bmi;
     public MainWindow()
     {
         InitializeComponent();
@@ -25,7 +26,21 @@ public partial class MainWindow : Window
 
     private void CalculateButton_Click(object sender, RoutedEventArgs e)
     {
+        if (double.TryParse(HeightTextBox.Text, out double h) &&
+               double.TryParse(WeightTextBox.Text, out double w))
+        {
+            _height = h;
+            _weight = w;
 
+            double heightInMeters = _height / 100.0;
+            _bmi = _weight / (heightInMeters * heightInMeters);
+
+            ResultLabel.Content = $"BMI: {Math.Round(_bmi, 2)}";
+        }
+        else
+        {
+            MessageBox.Show("Proszę wprowadzić poprawne wartości liczbowe.");
+        }
     }
 
     private void ResetButton_Click(object sender, RoutedEventArgs e)
