@@ -18,6 +18,8 @@ public partial class MainWindow : Window
 {
     private double _userHeight;
     private double _userWeight;
+    private double _bmi;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -28,11 +30,11 @@ public partial class MainWindow : Window
         if (double.TryParse(HeightTextBox.Text, out double h) &&
                double.TryParse(WeightTextBox.Text, out double w))
         {
-            _height = h;
-            _weight = w;
+            _userHeight = h;
+            _userWeight = w;
 
-            double heightInMeters = _height / 100.0;
-            _bmi = _weight / (heightInMeters * heightInMeters);
+            double heightInMeters = _userHeight / 100.0;
+            _bmi = _userWeight / (heightInMeters * heightInMeters);
 
             ResultLabel.Content = $"BMI: {Math.Round(_bmi, 2)}";
         }
