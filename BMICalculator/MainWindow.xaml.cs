@@ -16,8 +16,8 @@ namespace BMICalculator;
 /// </summary>
 public partial class MainWindow : Window
 {
-    private double height;
-    private double weight;
+    private double _userHeight;
+    private double _userWeight;
     public MainWindow()
     {
         InitializeComponent();
@@ -30,6 +30,12 @@ public partial class MainWindow : Window
 
     private void ResetButton_Click(object sender, RoutedEventArgs e)
     {
+        HeightTextBox.Text = "";
+        WeightTextBox.Text = "";
 
+        ResultLabel.Content = "BMI: -";
+
+        _userHeight = 0;
+        _userWeight = 0;
     }
 }
